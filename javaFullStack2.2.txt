@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product List Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 30px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    select {
+      padding: 8px 12px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .product {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      background: #f9f9f9;
+      border-color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h2>Product List</h2>
+
+  <!-- Dropdown filter -->
+  <label for="category">Filter by Category:</label>
+  <select id="category">
+    <option value="all">All</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+    <option value="books">Books</option>
+  </select>
+
+  <!-- Product container -->
+  <div class="product-list" id="productList">
+    <div class="product" data-category="electronics">Smartphone</div>
+    <div class="product" data-category="electronics">Laptop</div>
+    <div class="product" data-category="clothing">T-Shirt</div>
+    <div class="product" data-category="clothing">Jeans</div>
+    <div class="product" data-category="books">JavaScript Guide</div>
+    <div class="product" data-category="books">CSS Mastery</div>
+  </div>
+
+  <script>
+    const categoryDropdown = document.getElementById("category");
+    const productList = document.getElementById("productList");
+    const products = productList.getElementsByClassName("product");
+
+    // Event listener for dropdown change
+    categoryDropdown.addEventListener("change", () => {
+      const selectedCategory = categoryDropdown.value;
+
+      for (let product of products) {
+        if (selectedCategory === "all" || product.dataset.category === selectedCategory) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
